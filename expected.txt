@@ -1,0 +1,6 @@
+n=4  d=3  words=256  common transversals 5 2
+pure projective weights [(78848, 230), (79872, 21615)]
+pure projective weights [(78848, 230), (79872, 21615)]
+n=106480  d=78848  shared projective pairs=15
+original normalized extensions 6
+twisted normalized extensions 0

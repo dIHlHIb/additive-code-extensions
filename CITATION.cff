@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript when using these results."
+title: "When relabeling changes additive extendability"
+type: software
+authors:
+  - name: "dIHlHIb"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - additive codes
+  - finite geometry
+  - code extensions
+  - Lean

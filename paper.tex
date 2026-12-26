@@ -1,0 +1,177 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[cmex10]{amsmath}
+\usepackage{lmodern,booktabs,xcolor}
+\DeclareMathSizes{10}{10}{7}{7}
+\usepackage[letterpaper,top=1in,bottom=1.02in,left=1.21in,right=1.21in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15344B}
+\definecolor{accent}{HTML}{00645D}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={When relabeling changes additive extendability},pdfauthor={dIHlHIb}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\baselinestretch}{1.15}
+\raggedbottom
+\makeatletter
+\def\@oddhead{\color{accent}\small\sffamily ADDITIVE CODES\hfill\color{ink}dIHlHIb\quad / \quad\thepage}
+\def\@oddfoot{}
+\makeatother
+\newcommand{\head}[2]{\par\vspace{5pt}{\color{ink}\sffamily\bfseries\fontsize{13}{15}\selectfont #1\quad #2\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par{\color{accent}\sffamily\bfseries #1}\quad}
+\newcommand{\F}{F}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\thm}[1]{{\color{ink}\bfseries #1}\quad}
+\begin{document}
+{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont
+When relabeling changes\\ additive extendability\par}
+{\sffamily GitHub user dIHlHIb\quad / \quad December 2026\par}
+\vspace{3pt}
+\sub{Abstract}
+For each nonprime field order $q$, applying one permutation to every symbol of an additive code can reduce the number of normalized additive extensions from $2(q-1)$ to zero. Both codes still extend without the linearity constraint. Separately, a four-coordinate example gives, for nonprime $q$, a negative answer to the rigidity question for dual systems in Alderson's Problem 9.4, a question asked earlier for generator spaces by Ball, Gamboa and Lavrauw. Its geometry is essentially Johnson's twisted partial spread, restricted to four components, together with the classical regulus test. The Lean sources cover incidence and cycle lemmas and, at $q=4$, the short codes and the reduced extension tests. The general constructions, projective interpretation, counts, length minimality, weight and support analysis, test reduction and general semilinear argument are paper proofs.
+
+\head{1}{Prior work and results}
+Let $F$ be a finite field of order $q$ and put $W=F^2$. A choice of basis identifies $W$ with the alphabet field of order $q^2$. We use Alderson's terminology [1]. An additive $(n,k,d)_{q^2/q}$ code is an $F$-linear subspace of $W^n$ of dimension $2k$ over $F$, with minimum Hamming distance $d$. Equivalence allows coordinate permutations and independent permutations of the alphabet. A code is faithful if each coordinate is onto $W$. Its dual system consists of the projectivized kernels of its coordinate maps in the message space, with multiplicity.
+
+An extension appends a symbol and raises $d$ by one. For an additive extension the enlarged code must be $F$-linear. Puncturing back to the original code gives a linear bijection, so the new coordinate must be linear on the message space. Exactly the nonzero messages of minimum weight must be tested for a nonzero new symbol. This criterion follows by taking differences [1, Proposition 3.4].
+
+Alderson [1, Sections 6--7] separated unrestricted and additive extension. Remark 6.7 changes the declared field. Problem 9.4 asks whether broad equivalence preserves the dual system up to collineation and raises the question of additive extension at fixed field. Ball, Gamboa and Lavrauw [3] asked the corresponding question for generator spaces. Taking annihilators transfers collineations by inverse transpose with the same field automorphism. Ball and Dixon [2, Theorem 4] use the prime subfield for additive MDS equivalence. Our permutation is linear over that subfield.
+
+Theorem 1 below is largely known geometry. Johnson [4, p.~90] gives the partial spread $x=0$, $y=x\,\mathrm{diag}(u,u^\sigma)$, $u\in F$, credits its matrix form to earlier work, and states that it is a regulus exactly when $\sigma=1$. Our short example restricts it to four components and uses the regulus test [5]. What is added there is only the translation into a pair of equivalent additive codes, the transversal count for four components and the bound on length. The main result is Theorem 2, the change of extension status within a single equivalence class at fixed base field. We found no earlier statement of it, but cannot exclude one.
+
+\thm{Theorem 1}
+For every nonprime $q$ there are equivalent faithful $(4,2,3)_{q^2/q}$ codes whose dual systems have $q+1$ and $2$ common transversal lines, respectively. Four is the least length for such a failure of rigidity among MDS codes with $k=2$ and alphabet $W$.
+
+\thm{Theorem 2}
+For every nonprime $q$ there are equivalent faithful additive codes with $k=2q$ for which exactly one admits an additive extension. Both admit unrestricted extensions. At $q=4$ the construction gives $n=106480$ and $d=78848$.
+
+Both pairs use the same relabeling. Fix a nonidentity automorphism $\sigma$ of $F$, for example the prime Frobenius. Apply $(u,v)\mapsto(u,\sigma(v))$ to every symbol. In both constructions the two entries depend on separate message variables. Replacing the second variable by its image under $\sigma$ gives an $F$-linear encoding with conjugated coefficients.
+
+\head{2}{A sharp four-coordinate obstruction}
+Write the message as two rows $A=(x_1,y_1)$ and $B=(x_2,y_2)$ in $W$. Choose $t$ with $\sigma(t)\ne t$, so $t$ is neither zero nor one. Use the four symbols
+\[
+       A,\quad B,\quad B-A,\quad B-tA.
+\]
+The relabeled code has an encoding with its first three maps unchanged and the last replaced by
+\[
+                    B-\big(t x_1,\sigma(t)y_1\big).
+\]
+Indeed the two $y$ entries can vary freely after applying $\sigma$. Any two symbols in either code determine the message, by solving separately for the two $x$ and the two $y$ entries. Each symbol is onto. Each has a nonzero kernel, so the distance is exactly three.
+
+\sub{Counting transversals}
+The first two projective kernel lines in $\PG(3,q)$ are the axes $A=0$ and $B=0$. A common transversal is a projective line that meets every kernel line. Any line meeting both axes joins $(0,v)$ to $(u,0)$ for nonzero $u,v\in W$, considered up to separate scalars. To meet the third kernel $B=A$, the directions of $u$ and $v$ must agree. This leaves exactly one line for each $[u]\in\PG(1,q)$,
+\[
+                  \{[(a u,b u)]\mid (a,b)\ne(0,0)\}.
+\]
+Every such line meets $B=tA$. In the relabeled system it must instead have $u$ as an eigenvector of the diagonal matrix with entries $t,\sigma(t)$. These are distinct. Only the two coordinate directions work. Incidence is preserved by collineations, even with arbitrary reordering of the kernel lines. The counts therefore prove inequivalence of the two systems.
+
+\sub{Why four is sharp}
+For an additive MDS code of size $q^4$ on $W$ and length at least two, equality in the Singleton bound gives $d=n-1$. Projection to any two positions is injective and hence bijective. Thus all kernels have dimension two and any two are complementary. Two such kernels can be taken to the two axes by a basis choice. A third is the graph of an invertible map between the axes, and a basis change in the second axis carries it to the diagonal. Consequently all systems at each of lengths two and three are equivalent. This proves Theorem 1.
+
+\sub{A local version for formal verification}
+The original transversals cover every point on every kernel. In the relabeled system the point $[(0,(1,1))]$ is on no transversal. To see the contradiction directly, a line joining it to $[(u,0)]$ and meeting the diagonal forces $u_1=u_2$. Meeting the last kernel also forces $t u_1=\sigma(t)u_2$, which makes $u=0$. This version needs only one point in the image of a proposed collineation.
+
+\sub{The distinction}
+Even systems with different transversal counts could have the same extension status. In fact both short codes extend additively. Choose $s$ outside $\{0,1,t\}$, possible since $q\ge4$. Append $B-sA$ to the first code and $B-(s x_1,\sigma(s)y_1)$ to the second. Again every pair of symbols determines the message. The next construction uses the minimum words to constrain the new coordinate. Its first part compares the supports of the two halves. The other parts rule out cancellations involving several blocks on one side.
+\newpage
+
+\head{3}{Constructing the extension example}
+Set $r=q-1$, $Q=q^2$, $N=2(r+1)=2q$, and $U=W^{r+1}$. The message is $(X,Y)\in U^2$. We index the blocks by $0,\ldots,r$ and call block zero the anchor. Choose an invertible linear map $S$ of $W$ inducing a single cycle of length $q+1$ on its directions. For instance, multiply by a generator of the multiplicative group of the quadratic extension of $F$. Modulo $F^*$ this group is cyclic of order $q+1$. Let $D_j$ act by $S^j$ on the anchor and by the identity elsewhere.
+
+Use one representative $a=(a_0,\ldots,a_r)$ of each projective functional on $U$, with $a_i$ a row of length two. Write $aX=\sum_i a_iX_i$ with column blocks. Include the following coordinates. All conditions are independent of representative.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Part & Range & Condition & Symbol and multiplicity\\
+\midrule
+I & $1\le j\le r$ & $a_0\ne a_j$ & $(aX,aD_jY)$ once\\
+II & & $a_0\ne0$ & $(aX,aY)$ in $r-1$ copies\\
+III & $1\le j\le r$ & $a_0=a_j=0$ & $(aX,aY)$ in $Q$ copies\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every coordinate is onto since each component is a nonzero functional on independent variables. Counting projective representatives gives
+\[
+ n=\frac{(2r-1)(q^N-q^{N-2})+Qr(q^{N-4}-1)}{q-1}.
+\]
+Define $L=q^{N-1}$ and $H=q^{N-3}$. Call a nonzero message pure when exactly one of $X,Y$ is nonzero, and mixed otherwise. We claim that the minimum weight is
+\[
+                   d=(2r-1)L-rH.
+\]
+
+\sub{One side at a time}
+In a space of dimension $m$, exactly $q^{m-1}$ projective functionals are nonzero at any fixed nonzero vector. Count all functionals outside a hyperplane and divide by $q-1$. In part I, for nonzero $X$ and $Y=0$, the contribution at $j$ is $L-H$ except when $X$ is supported on $0,j$ and $X_0+X_j=0$. In that case it is $L$. Indeed the omitted functionals satisfy $a_0=a_j$ and vanish identically on precisely this exceptional subspace. The same calculation on the second side uses $S^jY_0+Y_j=0$.
+
+Let $h$ count nonzero blocks outside the anchor on the active side. Part II gives $(r-1)L$ if $h=0$, and $(r-1)(L-H)$ otherwise. In part III an index $j$ gives zero if the active vector is supported on $0,j$, and $Qq^{N-5}=H$ otherwise. The sum of II and III is therefore $(r-1)L$ for $h=0,1$, and $(r-1)L+H$ for $h\ge2$.
+
+Thus a pure message is minimum precisely when it is nonzero, $h\le1$, and no exception from part I occurs. Such messages exist on the anchor. Every mixed support is a union of two pure supports, proving the claim, injectivity and $k=N$.
+\newpage
+
+\head{4}{Forced restrictions on an added symbol}
+\sub{Mixed words}
+When $X,Y\ne0$, weight $d$ requires equal pure supports of weight $d$. For each $j$, equality on part I implies $X$ and $D_jY$ are proportional. Indeed if independent, there exists a functional killing $X$ but nonzero on $D_jY$ with $a_0\ne a_j$. Inside the hyperplane killing $X$, the two excluded subspaces are proper, the second by codimension two in the ambient space. Two proper subspaces cannot cover a vector space. If neither contains the other, add a vector from the first outside the second to a vector from the second outside the first.
+
+As $r\ge3$, proportionality for $j=1,2$ forces $Y_0=0$ since $S$ fixes no direction. Hence $X_0=0$ and $X,Y$ are proportional. By the pure calculation they occupy a single common block $i>0$. Conversely such pairs attain $d$ on taking the union of their equal supports.
+
+\sub{Normalizing an extension}
+Use variables $Z_0=Y_0$ and $Z_i=S^{-i}Y_i$ for $i>0$. In these variables the exceptional relation on either side is that a block and the anchor sum to zero. Write the candidate new symbol in the original message variables as
+\[
+                 \sum_{i=0}^r f_i(X_i)+\sum_{i=0}^r g_i(Z_i).
+\]
+All $f_i$ are linear. The $g_i$ are linear in the original code, and $\sigma$-semilinear in the relabeled code, by pulling back along the symbol permutation. Conversely every expression of the indicated type defines a linear coordinate on the corresponding code. This follows by using $\sigma(Y)$ entrywise as the second linear message in the relabeled encoding.
+
+Anchor-only words force $f_0,g_0$ to be bijections. For each $i>0$ and each block value $v$, the unique $u$ with $f_0(u)+f_i(v)=0$ must be $-v$ by the pure tests. Thus $f_i=f_0$, and likewise $g_i=g_0$. These conditions suffice for all pure words. Compose the output with $f_0^{-1}$ and set $R=f_0^{-1}g_0$. By the mixed calculation the remaining tests are exactly
+\[
+       [R v]\ne [S^i v]\qquad(v\ne0,\quad 1\le i\le q-1).
+\]
+Indeed the mixed words use $Z_i=v$ and $X_i$ any nonzero multiple of $S^iv$.
+
+\sub{The cycle}
+At each direction $R$ can only stay put or move one step backwards. A permutation of a cycle doing this must be the identity or the backward shift, since any backward move forces the same move at its predecessor. Both are induced by linear maps. A semilinear bijection fixing every direction sends the two basis vectors to scalar multiples of themselves. The sum makes the scalars equal, and testing $(1,a)$ for all $a$ forces the companion automorphism to fix $F$ pointwise. Apply this to $R$ or $SR$.
+
+Hence in the original code exactly $2(q-1)$ normalized maps work, the nonzero scalar multiples of $I$ and $S^{-1}$. In the relabeled code none work. Transporting an extension along the relabeling still gives an unrestricted extension. This proves Theorem 2.
+\newpage
+
+\head{5}{Checks and limits}
+\sub{Concrete instance}
+Take $F$ of order four with $w^2=w+1$, $t=w$ and $\sigma(a)=a^2$. In the long construction use
+\[
+ S=\begin{pmatrix}0&1\\1&w\end{pmatrix}.
+\]
+Starting at $(1,0)$ its successive images are $(0,1),(1,w),(w,w),(w,1),(1,0)$, giving the required projective cycle. For $N=8$ and $r=3$ the three parts have lengths $61440$, $40960$ and $4080$.
+
+\sub{Independent arithmetic check}
+The program constructs both short codebooks, all $357$ projective lines and their incidences. For the longer instance it constructs the actual generator rows and packs the two binary components of each field element separately. It evaluates all $21845$ projective inputs on each side. The counts agree on the two sides.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Pure weight & Projective inputs per side & Excess over minimum\\
+\midrule
+78848 & 230 & 0\\
+79872 & 21615 & 1024\\
+\bottomrule
+\end{tabular}
+\end{center}
+Matching the complete minimum support masks gives $15$ pairs of projective inputs. The program checks their relative scalars for all invertible second anchor maps after normalization. It obtains six and zero. The reduction to pure supports and the argument forcing the block maps are used here, so this check does not enumerate every map on the full message space.
+
+\sub{Formal scope}
+With Lean 4.19.0 and Std, \texttt{Rigidity.lean} verifies the field calculation, linear encodings, faithfulness, exact distance, relabeling and incidence obstruction at $q=4$. The general incidence lemma in \texttt{General.lean} uses scalar identities and spanning hypotheses on the source directions. Its hypotheses are instantiated at $q=4$. The orbit argument for arbitrary $q$ is in \texttt{Cycle.lean}. The link from projective collineations to the stated incidence conditions is the ordinary interpretation of points by nonzero representatives. \texttt{Extension.lean} proves the $q=4$ decision for the pure and mixed tests in Section 4. The reported axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The counts, minimality in length, general finite-field construction, weight analysis and reduction to those tests are paper proofs.
+
+\sub{Limits}
+The construction uses a nonprime base field. It leaves the prime-base invariance question untouched. We have no minimum length claim for a change of extension status. Repetition is allowed. No practical efficiency is claimed for the longer family.
+
+\sub{Disclosure}
+AI systems did much of the work on the proofs, programs and text. Independent AI reviews re-derived the proofs, checked the formal statements, tested the constructions with separately written programs and built the Lean files from a fresh copy. No human expert or journal has reviewed this work.
+
+\sub{References}\par
+\begingroup
+\small\raggedright\setlength{\parskip}{2pt}
+[1] T. L. Alderson. On the Maximality of Additive Codes. 2026. Problem 9.4. \href{https://arxiv.org/abs/2607.22297}{arXiv:2607.22297v1}.\par
+[2] S. Ball and J. Dixon. The equivalence of linear codes implies semi-linear equivalence. 2021. \href{https://arxiv.org/abs/2107.07912}{arXiv:2107.07912}.\par
+[3] S. Ball, G. Gamboa and M. Lavrauw. On additive MDS codes over small fields. 2020. \href{https://arxiv.org/pdf/2012.06183\#page=6}{arXiv:2012.06183}, after Theorem 5.\par
+[4] N. L. Johnson. Derivable subregular planes. Innovations in Incidence Geometry 3, 2006. \href{https://msp.org/iig/2006/3-1/iig-v3-n1-p07-p.pdf\#page=2}{Page 90}.\par
+[5] C. Godsil. Geometry: Finite, Real, Imaginary. 2020. \href{https://www.math.uwaterloo.ca/~cgodsil/pdfs/bigGeom.pdf\#page=245}{Proof of Lemma 20.1.1}.\par
+\endgroup
+\end{document}
