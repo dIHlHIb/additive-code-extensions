@@ -1,10 +1,10 @@
 # Verification status
 
-**Independent paper and source review and independent Lean build complete.** Independent AI reviews re-derived the argument, checked the Lean statements, built the four files from a fresh copy and tested altered statements. No human expert has reviewed the work.
+**Original four modules and paper.** Independent paper and source review and independent Lean build complete. Independent AI reviews re-derived the argument, checked the Lean statements, built the four files from a fresh copy and tested altered statements. No human expert has reviewed the work.
 
 ## Lean 4.19.0
 
-The modules use only core, Std and the included sources. From a fresh copy run the following commands in order.
+The modules use only core, Std and the included sources. Run `sh check.sh` for the full current build. LEAN may name the executable. The original four-module check was as follows.
 
 ```sh
 export LEAN_PATH=.
@@ -23,6 +23,10 @@ An independent build from a fresh copy with Lean 4.19.0 succeeded for all four f
 * **Extension.lean, Section 4.** In characteristic two the pure tests reduce to unequal images on any unequal anchor and block values. Mixed tests forbid equality between the images of a nonzero multiple of S^i v and of v. Pass includes linearity and, on the relabeled side, semilinearity with squaring. The index none means the anchor and the other indices are 1, 2, 3. success and failure prove dichotomy for these explicit tests over the field of order four. dichotomy combines both cases. The derivation of Pass from the actual long codes is outside Lean.
 * **Cycle.lean, Section 4.** alternatives assumes every point reaches every other in at most q steps and q+1 steps return each point. For an injection avoiding steps 1 through q−1 everywhere it gives the identity or a backward shift. This applies to a cycle of length q+1 without requiring minimal period in the definition. sample checks orbit hypotheses and an admissible map on five points.
 
+### Additional Lean proofs
+
+The abstract and Section 5 of the unchanged paper describe the earlier scope. Lean now proves the general semilinear argument and the exact parameterization for the Section 4 tests. Given the field operations and chosen cycle, `Planes.extensionTests` proves solvability exactly for identity companion, and `Planes.counted` gives one normalized map per Boolean and nonzero scalar and conversely, hence 2(q−1) for a field of size q. The bijection is proved directly. No cardinal library is used. `Planes.mixedSupport` also proves that Part I agreement on all included forms forces proportionality and zero anchors. See [module notes](lean/README.md) for the hypotheses and examples. The new printed theorems use only propext, Classical.choice and Quot.sound. The earlier independent reviews do not cover these additions. An independent AI reader compared the added Lean statements with the text.
+
 ### Outside the formal proofs
 
-Lean does not construct all finite fields or count the transversals, prove the short length minimality, or derive the long code parameters, minimum supports and reduction to Pass. The universal semilinear argument and exact count of normalized extensions are also paper proofs. The Python check is independent of Lean. It checks the actual coordinate lists for q=4 and uses the paper's dimension reduction to test normalized extensions.
+Lean does not construct all finite fields or count the transversals, prove the short length minimality, or derive the long code parameters, minimum supports and reduction to Pass. For the reduced tests the universal semilinear argument and exact normalized count are now checked as described above. The count for actual code extensions still needs the correspondence. The Python check is independent of Lean. It checks the actual coordinate lists for q=4 and uses the paper's dimension reduction to test normalized extensions.

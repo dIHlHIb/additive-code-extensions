@@ -34,12 +34,14 @@ The [expected output](expected.txt) takes seconds to reproduce. The program enum
 
 [STATUS.md](STATUS.md) gives the Lean 4.19.0 commands, the axioms reported and the review status. The sources address a conditional incidence obstruction, the cycle argument, and two specializations at q=4. These are the short encodings with a local incidence obstruction and the extension decision **given the reduced tests**.
 
-The general finite-field constructions, the interpretation of projective collineations on representatives, transversal counts, shortest MDS length, long-code parameters and minimum supports, reduction to the tests, general semilinear argument and exact extension counts are paper proofs. The [TeX source](paper.tex) uses Latin Modern.
+Run `sh check.sh` for all modules. Given the field and a projective cycle, Lean now proves three further steps for every q. The reduced tests of Section 4 are solvable exactly when the companion automorphism is the identity. The normalized solutions correspond one to one to a choice of two cases and a nonzero scalar, which gives 2(q−1). If the two halves of a mixed message agree on all coordinates of Part I of the table in Section 3, they are proportional and vanish on the anchor block. [Module notes](lean/README.md) describe the four-element examples. The independent reviews described below concerned the earlier sources, except for the comparison of the added statements.
+
+The general finite-field constructions, the interpretation of projective collineations on representatives, transversal counts, shortest MDS length, long-code parameters and minimum supports, full reduction to the tests and exact counts for actual code extensions are paper proofs. The [TeX source](paper.tex) uses Latin Modern.
 
 ## Limits and review
 
 If an encoder must remain linear over F, check the appended symbol in the representation that will actually be used. The longer example permits repeated positions and makes no claim to efficiency or shortest length. The construction requires a nonprime base field and leaves the prime-base question open.
 
-AI systems did much of the work on the proofs, programs and text. Independent AI reviews re-derived the proofs, checked the formal statements, tested the constructions with separately written programs and built the Lean files from a fresh copy with Lean 4.19.0. No human expert or journal has reviewed this work.
+AI systems did much of the work on the proofs, programs and text. Independent AI reviews re-derived the proofs, checked the formal statements, tested the constructions with separately written programs and built the Lean files from a fresh copy with Lean 4.19.0. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
 
 GitHub user dIHlHIb. The code is licensed under MIT and the text under CC BY 4.0. See [LICENSE](LICENSE).
