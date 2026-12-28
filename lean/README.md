@@ -12,4 +12,4 @@ Run `sh check.sh` from the package root with Lean 4.19.0 or set LEAN to its exec
 
 Field data and a Singer cycle are inputs. The projective row count, pure-weight proof and correspondence between passing maps and extensions of the two full codes remain outside Lean.
 
-Author dIHlHIb. AI systems contributed to the proofs and text. No human expert or journal has reviewed the work.
+Author dIHlHIb. AI systems wrote the proofs and text. No human or journal has reviewed the work.

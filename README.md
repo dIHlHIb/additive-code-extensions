@@ -42,6 +42,6 @@ The general finite-field constructions, the interpretation of projective colline
 
 If an encoder must remain linear over F, check the appended symbol in the representation that will actually be used. The longer example permits repeated positions and makes no claim to efficiency or shortest length. The construction requires a nonprime base field and leaves the prime-base question open.
 
-AI systems did much of the work on the proofs, programs and text. Independent AI reviews re-derived the proofs, checked the formal statements, tested the constructions with separately written programs and built the Lean files from a fresh copy with Lean 4.19.0. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed this work.
+AI systems wrote the proofs, programs and text. Independent AI reviews re-derived the proofs, checked the formal statements, tested the constructions with separately written programs and built the Lean files from a fresh copy with Lean 4.19.0. An independent AI reader compared the added Lean statements with the text. No human or journal has reviewed this work.
 
-GitHub user dIHlHIb. The code is licensed under MIT and the text under CC BY 4.0. See [LICENSE](LICENSE).
+Author dIHlHIb. The code is licensed under MIT and the text under CC BY 4.0. See [LICENSE](LICENSE).

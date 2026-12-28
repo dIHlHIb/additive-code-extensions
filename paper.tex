@@ -10,7 +10,7 @@
   pdftitle={When relabeling changes additive extendability},pdfauthor={dIHlHIb}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
-\renewcommand{\baselinestretch}{1.15}
+\renewcommand{\baselinestretch}{1.10}
 \raggedbottom
 \makeatletter
 \def\@oddhead{\color{accent}\small\sffamily ADDITIVE CODES\hfill\color{ink}dIHlHIb\quad / \quad\thepage}
@@ -30,7 +30,7 @@ When relabeling changes\\ additive extendability\par}
 {\sffamily GitHub user dIHlHIb\quad / \quad December 2026\par}
 \vspace{3pt}
 \sub{Abstract}
-For each nonprime field order $q$, applying one permutation to every symbol of an additive code can reduce the number of normalized additive extensions from $2(q-1)$ to zero. Both codes still extend without the linearity constraint. Separately, a four-coordinate example gives, for nonprime $q$, a negative answer to the rigidity question for dual systems in Alderson's Problem 9.4, a question asked earlier for generator spaces by Ball, Gamboa and Lavrauw. Its geometry is essentially Johnson's twisted partial spread, restricted to four components, together with the classical regulus test. The Lean sources cover incidence and cycle lemmas and, at $q=4$, the short codes and the reduced extension tests. The general constructions, projective interpretation, counts, length minimality, weight and support analysis, test reduction and general semilinear argument are paper proofs.
+For each nonprime field order $q$, applying one permutation to every symbol of an additive code can reduce the number of normalized additive extensions from $2(q-1)$ to zero. Both codes still extend without the linearity constraint. Separately, a four-coordinate example gives, for nonprime $q$, a negative answer to the rigidity question for dual systems in Alderson's Problem 9.4, a question asked earlier for generator spaces by Ball, Gamboa and Lavrauw. Its geometry is essentially Johnson's twisted partial spread, restricted to four components, together with the classical regulus test. Lean covers incidence and cycle lemmas, the short codes at $q=4$ and, under field and cycle hypotheses, the general reduced tests and their normalized parameterization. The general constructions, projective interpretation, code counts, length minimality, weight analysis and reduction from codes to tests remain paper arguments.
 
 \head{1}{Prior work and results}
 Let $F$ be a finite field of order $q$ and put $W=F^2$. A choice of basis identifies $W$ with the alphabet field of order $q^2$. We use Alderson's terminology [1]. An additive $(n,k,d)_{q^2/q}$ code is an $F$-linear subspace of $W^n$ of dimension $2k$ over $F$, with minimum Hamming distance $d$. Equivalence allows coordinate permutations and independent permutations of the alphabet. A code is faithful if each coordinate is onto $W$. Its dual system consists of the projectivized kernels of its coordinate maps in the message space, with multiplicity.
@@ -157,13 +157,13 @@ Pure weight & Projective inputs per side & Excess over minimum\\
 Matching the complete minimum support masks gives $15$ pairs of projective inputs. The program checks their relative scalars for all invertible second anchor maps after normalization. It obtains six and zero. The reduction to pure supports and the argument forcing the block maps are used here, so this check does not enumerate every map on the full message space.
 
 \sub{Formal scope}
-With Lean 4.19.0 and Std, \texttt{Rigidity.lean} verifies the field calculation, linear encodings, faithfulness, exact distance, relabeling and incidence obstruction at $q=4$. The general incidence lemma in \texttt{General.lean} uses scalar identities and spanning hypotheses on the source directions. Its hypotheses are instantiated at $q=4$. The orbit argument for arbitrary $q$ is in \texttt{Cycle.lean}. The link from projective collineations to the stated incidence conditions is the ordinary interpretation of points by nonzero representatives. \texttt{Extension.lean} proves the $q=4$ decision for the pure and mixed tests in Section 4. The reported axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The counts, minimality in length, general finite-field construction, weight analysis and reduction to those tests are paper proofs.
+With Lean 4.19.0 and Std, \texttt{Rigidity.lean} verifies the field calculation, linear encodings, faithfulness, exact distance, relabeling and incidence obstruction at $q=4$. The general incidence lemma in \texttt{General.lean} uses scalar identities and spanning hypotheses on the source directions. Its hypotheses are instantiated at $q=4$. The orbit argument for arbitrary $q$ is in \texttt{Cycle.lean}. The link from projective collineations to the stated incidence conditions is the ordinary interpretation of points by nonzero representatives. \texttt{Extension.lean} checks the tests at $q=4$. Given the field laws, a Singer cycle and an injective companion fixing zero, \texttt{Reduced.lean} proves the general semilinear tests solvable exactly for the identity companion. In that case \texttt{Count.lean} puts normalized solutions in bijection with a Boolean and a nonzero scalar. The reported axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The counts for codes, minimality in length, general finite-field construction, weight analysis and reduction to those tests are paper proofs.
 
 \sub{Limits}
 The construction uses a nonprime base field. It leaves the prime-base invariance question untouched. We have no minimum length claim for a change of extension status. Repetition is allowed. No practical efficiency is claimed for the longer family.
 
 \sub{Disclosure}
-AI systems did much of the work on the proofs, programs and text. Independent AI reviews re-derived the proofs, checked the formal statements, tested the constructions with separately written programs and built the Lean files from a fresh copy. No human expert or journal has reviewed this work.
+AI systems did much of the work on the proofs, programs and text. Independent AI reviews of the original version re-derived the proofs, tested the constructions with separately written programs, and checked and built \texttt{Rigidity.lean}, \texttt{General.lean}, \texttt{Extension.lean} and \texttt{Cycle.lean} from a fresh copy. They did not cover the Lean files added later. An independent AI reader compared the added statements with their descriptions. No human expert or journal has reviewed this work.
 
 \sub{References}\par
 \begingroup
